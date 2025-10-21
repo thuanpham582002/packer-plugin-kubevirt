@@ -1,0 +1,71 @@
+<!-- Code generated from the comments of the Config struct in builder/kubevirt/cloud/config.go; DO NOT EDIT MANUALLY -->
+
+- `storage_class_name` (string) - StorageClassName is the name of the storage class to use for the root disk.
+  If not specified, the default storage class will be used.
+
+- `instance_type` (string) - InstanceType is the name of the InstanceType resource to use in the VM.
+
+- `instance_type_kind` (string) - InstanceTypeKind is the kind of the InstanceType resource to use in the VM.
+  Other supported value is "virtualmachineclusterinstancetype".
+
+- `preference` (string) - Preference is the name of the Preference resource to use in the VM.
+
+- `preference_kind` (string) - PreferenceKind is the kind of the Preference resource to use in the VM.
+  Other supported value is "virtualmachineclusterpreference".
+
+- `networks` ([]Network) - Networks is a list of networks to attach to the VM.
+  If no networks are specified, a single pod network will be used.
+
+- `cloud_init_user_data` (string) - Cloud-init configuration for VM initialization
+  CloudInitUserData contains cloud-init user data for VM configuration.
+
+- `cloud_init_user_data_file` (string) - CloudInitUserDataFile is path to a file containing cloud-init user data.
+
+- `cloud_init_network_data` (string) - CloudInitNetworkData contains cloud-init network configuration.
+
+- `cloud_init_network_data_file` (string) - CloudInitNetworkDataFile is path to a file containing network configuration.
+
+- `golden_image_name` (string) - Golden image settings
+  GoldenImageName is the name for the resulting golden image DataVolume.
+  If not specified, will use {original-name}-golden-{timestamp}.
+
+- `auto_cleanup_cloud_init` (bool) - AutoCleanupCloudInit automatically cleans cloud-init state after configuration.
+  This is recommended for golden images to ensure they can be reused.
+
+- `communicator` (string) - Communicator is the type of communicator to use to connect to the VM.
+  Supported values are "ssh" and "winrm".
+
+- `boot_wait` (string) - BootWait is the time to wait after VM starts before attempting to connect.
+
+- `ssh_host` (string) - SSHHost is the hostname or IP address to use to connect via SSH.
+
+- `ssh_local_port` (int) - SSHLocalPort is the local port to use to connect via SSH.
+
+- `ssh_remote_port` (int) - SSHRemotePort is the remote port to use to connect via SSH.
+
+- `ssh_username` (string) - SSHUsername is the username to use to connect via SSH.
+
+- `ssh_password` (string) - SSHPassword is the password to use to connect via SSH.
+
+- `ssh_private_key_file` (string) - SSHPrivateKeyFile is the path to the private key file for SSH authentication.
+
+- `ssh_wait_timeout` (duration string | ex: "1h5m2s") - SSHWaitTimeout is the amount of time to wait for the SSH service to be available.
+
+- `winrm_host` (string) - WinRMHost is the hostname or IP address to use to connect via WinRM.
+
+- `winrm_local_port` (int) - WinRMLocalPort is the local port to use to connect via WinRM.
+
+- `winrm_remote_port` (int) - WinRMRemotePort is the remote port to use to connect via WinRM.
+
+- `winrm_username` (string) - WinRMUsername is the username to use to connect via WinRM.
+
+- `winrm_password` (string) - WinRMPassword is the password to use to connect via WinRM.
+
+- `winrm_wait_timeout` (duration string | ex: "1h5m2s") - WinRMWaitTimeout is the amount of time to wait for the WinRM service to be available.
+
+- `keep_vm` (bool) - KeepVM indicates whether to keep the temporary VM after the golden image has been created.
+  If false, the VM and all its resources will be deleted after the golden image is created.
+  If true, only the VM resource will be kept, all other resources will be deleted.
+  Default is false.
+
+<!-- End of code generated from the comments of the Config struct in builder/kubevirt/cloud/config.go; -->

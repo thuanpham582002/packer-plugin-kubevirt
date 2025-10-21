@@ -1,0 +1,22 @@
+# Cloud Image DataVolume Example
+# Create this DataVolume first before running Packer
+
+apiVersion: cdi.kubevirt.io/v1beta1
+kind: DataVolume
+metadata:
+  name: ubuntu-22-04-cloud-image
+  namespace: default
+  annotations:
+    cdi.kubevirt.io/storage.bind.immediate.requested: "true"
+    cdi.kubevirt.io/storage.usePopulator: "false"
+spec:
+  source:
+    registry:
+      url: docker://quay.io/containerdisks/ubuntu:22.04
+  pvc:
+    accessModes:
+      - ReadWriteOnce
+    resources:
+      requests:
+        storage: 10Gi
+    storageClassName: csi-rbd-sc

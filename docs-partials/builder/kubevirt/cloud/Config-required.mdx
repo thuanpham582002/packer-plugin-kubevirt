@@ -1,0 +1,19 @@
+<!-- Code generated from the comments of the Config struct in builder/kubevirt/cloud/config.go; DO NOT EDIT MANUALLY -->
+
+- `kube_config` (string) - KubeConfig is the path to the kubeconfig file.
+
+- `name` (string) - Name is the name of the VM.
+
+- `namespace` (string) - Namespace is the namespace in which to create the VM.
+
+- `cloud_image_volume_name` (string) - CloudImageVolumeName is the name of the DataVolume resource that contains the cloud image.
+  This DataVolume must already exist in the namespace and should contain a cloud image
+  (Ubuntu, CentOS, etc.) rather than an installation ISO.
+
+- `disk_size` (string) - DiskSize is the size of the root disk of the golden image.
+
+- `installation_wait_timeout` (duration string | ex: "1h5m2s") - InstallationWaitTimeout is the amount of time to wait for the installation to be completed.
+
+- `golden_image_wait_timeout` (duration string | ex: "1h5m2s") - GoldenImageWaitTimeout is the amount of time to wait for golden image creation.
+
+<!-- End of code generated from the comments of the Config struct in builder/kubevirt/cloud/config.go; -->

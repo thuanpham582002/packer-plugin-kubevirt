@@ -1,5 +1,8 @@
 <!-- Code generated from the comments of the Config struct in builder/kubevirt/iso/config.go; DO NOT EDIT MANUALLY -->
 
+- `storage_class_name` (string) - StorageClassName is the name of the storage class to use for the root disk.
+  If not specified, the default storage class will be used.
+
 - `instance_type_kind` (string) - InstanceTypeKind is the kind of the InstanceType resource to use in the temporary VM.
   Other supported value is "virtualmachineclusterinstancetype".
 
@@ -33,6 +36,8 @@
 
 - `ssh_password` (string) - SSHPassword is the password to use to connect via SSH.
 
+- `ssh_private_key_file` (string) - SSHPrivateKeyFile is the path to the private key file for SSH authentication.
+
 - `ssh_wait_timeout` (duration string | ex: "1h5m2s") - SSHWaitTimeout is the amount of time to wait for the SSH service to be available.
 
 - `winrm_host` (string) - WinRMHost is the hostname or IP address to use to connect via WinRM.
@@ -46,6 +51,12 @@
 - `winrm_password` (string) - WinRMPassword is the password to use to connect via WinRM.
 
 - `winrm_wait_timeout` (duration string | ex: "1h5m2s") - WinRMWaitTimeout is the amount of time to wait for the WinRM service to be available.
+
+- `bootable_volume_name` (string) - BootableVolumeName is the name for the resulting bootable volume DataVolume.
+  If not specified, will use {original-name}-bootable-{timestamp}.
+
+- `golden_image_name` (string) - GoldenImageName is an alias for BootableVolumeName for compatibility with cloud builder.
+  If not specified, will use {original-name}-bootable-{timestamp}.
 
 - `keep_vm` (bool) - KeepVM indicates whether to keep the temporary VM after the image has been created.
   If false, the VM and all its resources will be deleted after the image is created.
